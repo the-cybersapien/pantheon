@@ -1,0 +1,14 @@
+{
+  "name": "pantheon",
+  "owner": {
+    "name": "Aditya Aggarwal",
+    "email": "aditya@cybersapien.xyz"
+  },
+  "plugins": [
+    {
+      "name": "pantheon",
+      "source": "./",
+      "description": "A six-member adversarial review council that critiques research, plans, or code in isolated sub-agents before it ships."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "pantheon",
+  "description": "A six-member adversarial review council that critiques research, plans, or code in isolated sub-agents, clashes on disagreements, and converges on a single verdict before you ship.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Aditya Aggarwal",
+    "email": "aditya@cybersapien.xyz"
+  },
+  "homepage": "https://github.com/the-cybersapien/pantheon#readme",
+  "repository": "https://github.com/the-cybersapien/pantheon",
+  "license": "MIT",
+  "keywords": [
+    "review",
+    "code-review",
+    "council",
+    "adversarial",
+    "sub-agents",
+    "multi-agent",
+    "second-opinion"
+  ]
+}

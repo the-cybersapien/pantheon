@@ -1,6 +1,6 @@
 ---
 name: pantheon
-description: Convene "Pantheon", a six-member review council that critiques research, plans, or code before it ships. Each member reviews in an isolated sub-agent (no context pollution), the council clashes on disagreements, resolves them, and re-reviews — up to twice. Use this whenever the user asks for a "council review", a "Pantheon review", a "panel review", a hard/adversarial review, a second opinion before merging, or wants their agent's research or code stress-tested by opposing perspectives. Trigger even when the user just says "review this properly", "tear this apart", "have the council look at it", or "is this actually good before I ship it".
+description: Use when the user wants a hard, adversarial, multi-perspective review of research, a plan, a diff, or a codebase change before it ships — e.g. a "council review", "Pantheon review", "panel review", a "second opinion before merging", or phrased as "tear this apart", "review this properly", "stress-test this", "have the council look at it", or "is this actually good before I ship it?". Covers architecture, security, product fit, tech-lead ground-truth, QA/misuse, and research-claim accuracy.
 ---
 
 # Pantheon
@@ -31,8 +31,27 @@ If sub-agents are unavailable in this environment, see
 | **Hermes** | User / QA | Accidental misuse, footguns, recovery paths |
 | **Apollo** | Research Reviewer | Truth of *claims* — are sources real, is reasoning sound vs. plausible-sounding |
 
-Full instructions for each are in `agents/`. Spawn each member with **only** their own file plus
-the work under review — do not hand them the other members' findings during the independent pass.
+Full instructions for each are in the `agents/` directory bundled with this skill.
+
+### Handing each persona to its sub-agent
+
+The persona briefs live next to this file, in `agents/`: `athena.md`, `ares.md`, `hera.md`,
+`hephaestus.md`, `hermes.md`, `apollo.md`, plus `reconciler.md` and `resolver.md` for later steps.
+
+When this skill is invoked you are told its **base directory** — resolve persona paths against it.
+On a plugin install that directory is `${CLAUDE_PLUGIN_ROOT}/skills/pantheon`; on a plain skill
+install it is wherever the skill folder lives (e.g. `~/.claude/skills/pantheon`). So a persona path
+is `<that base dir>/agents/athena.md`, and so on.
+
+For each sub-agent, do **one** of these:
+
+- **pass the absolute path** to its persona file and instruct the sub-agent to read that file
+  first, before it looks at anything else, **or**
+- **read the file yourself and paste its full contents** into the sub-agent's prompt.
+
+Either way, give a member **only its own persona** plus the work under review — never another
+member's persona or findings during the independent pass. That isolation is the whole point
+(see [Why sub-agents](#why-sub-agents)).
 
 ### The central tension (read this before running)
 

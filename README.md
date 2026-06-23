@@ -37,20 +37,42 @@ a failure.
                         ↓  FINAL VERDICT + dissent log
 ```
 
-The full protocol lives in [`SKILL.md`](./SKILL.md); each member's brief is in [`agents/`](./agents).
+The full protocol lives in [`SKILL.md`](./skills/pantheon/SKILL.md); each member's brief is in
+[`agents/`](./skills/pantheon/agents).
 
 ## Install
 
-**Claude Code (and other CLI agents with sub-agents):**
-```bash
-git clone https://github.com/<your-username>/pantheon ~/.claude/skills/pantheon
+### Claude Code — one-click plugin (recommended)
+
+Pantheon ships as a Claude Code plugin. Add the marketplace, then install:
+
+```text
+/plugin marketplace add the-cybersapien/pantheon
+/plugin install pantheon@pantheon
 ```
-Restart your session and run `/skills` to confirm it loaded.
 
-**Claude.ai / Desktop:** zip the `pantheon/` folder (folder at the zip root, not just its contents),
-then upload via Settings → Customize → Skills. Requires Code execution to be enabled.
+Then just ask for a review (see [Usage](#usage)). To confirm it loaded, type `/` and look for the
+skill in the menu, or run `/plugin`.
 
-> Sub-agents power the full workflow. On surfaces without sub-agents, the skill falls back to a
+### Claude Code — manual skill (no plugins)
+
+Prefer a plain skill? Copy the skill folder into your skills directory:
+
+```bash
+git clone https://github.com/the-cybersapien/pantheon /tmp/pantheon \
+  && cp -r /tmp/pantheon/skills/pantheon ~/.claude/skills/pantheon \
+  && rm -rf /tmp/pantheon
+```
+
+Use `~/.claude/skills/` to enable it everywhere, or `<project>/.claude/skills/` for a single repo.
+
+### Other SKILL.md-compatible agents
+
+Pantheon follows the [Agent Skills](https://code.claude.com/docs/en/skills) `SKILL.md` standard.
+Drop the `skills/pantheon` folder wherever your agent loads skills from (check your agent's docs for
+the exact path and packaging).
+
+> **Sub-agents power the full workflow.** On surfaces without sub-agents, the skill falls back to a
 > sequential "degraded mode" that keeps the same structure with manual isolation.
 
 ## Usage
