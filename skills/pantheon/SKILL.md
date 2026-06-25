@@ -1,11 +1,11 @@
 ---
 name: pantheon
-description: Use when the user wants a hard, adversarial, multi-perspective review of research, a plan, a diff, or a codebase change before it ships — e.g. a "council review", "Pantheon review", "panel review", a "second opinion before merging", or phrased as "tear this apart", "review this properly", "stress-test this", "have the council look at it", or "is this actually good before I ship it?". Covers architecture, security, product fit, tech-lead ground-truth, QA/misuse, and research-claim accuracy.
+description: Use when the user wants a hard, adversarial, multi-perspective review of research, a plan, a diff, or a codebase change before it ships — e.g. a "Pantheon review", "panel review", a "second opinion before merging", or phrased as "tear this apart", "review this properly", "stress-test this", "have the Pantheon look at it", or "is this actually good before I ship it?". Covers architecture, security, product fit, tech-lead ground-truth, QA/misuse, and research-claim accuracy.
 ---
 
 # Pantheon
 
-A council of six personas reviews a body of work (research, a plan, a diff, or a whole codebase
+A Pantheon of six personas reviews a body of work (research, a plan, a diff, or a whole codebase
 change) and converges on a single verdict. The point is **productive conflict**: the members are
 designed to disagree, and the value comes from forcing those disagreements into the open and
 resolving them on merits — not from polite consensus.
@@ -20,7 +20,7 @@ is what makes the independent passes actually independent.
 If sub-agents are unavailable in this environment, see
 [Degraded mode](#degraded-mode-no-sub-agents) at the bottom.
 
-## The council
+## The Pantheon
 
 | Persona | Role | Lens |
 |---|---|---|
@@ -32,6 +32,16 @@ If sub-agents are unavailable in this environment, see
 | **Apollo** | Research Reviewer | Truth of *claims* — are sources real, is reasoning sound vs. plausible-sounding |
 
 Full instructions for each are in the `agents/` directory bundled with this skill.
+
+> **Want just one lens, not the whole Pantheon?** Four members are also exposed as standalone slash
+> commands that skip the clash/resolve machinery: `/pantheon:ares`, `/pantheon:hermes`,
+> `/pantheon:apollo` (solo single-lens reviews), and `/pantheon:athena` (minimalism — one-shot review
+> or a standing "least code that works" mode). See the README's *Individual triggers* section. Those
+> commands recommend running this full Pantheon when a call is contested; this skill remains the full
+> adversarial review.
+>
+> Each `commands/*.md` **inlines a condensed copy** of its persona brief (so it works without runtime
+> path resolution into `agents/`). If you edit a brief in `agents/`, update the matching command too.
 
 ### Handing each persona to its sub-agent
 

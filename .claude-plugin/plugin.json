@@ -1,7 +1,7 @@
 {
   "name": "pantheon",
   "description": "A six-member adversarial review council that critiques research, plans, or code in isolated sub-agents, clashes on disagreements, and converges on a single verdict before you ship.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "Aditya Aggarwal",
     "email": "aditya@cybersapien.xyz"
