@@ -32,7 +32,7 @@ when they do.
 ## Stay non-technical on purpose
 
 Don't reach for technical vocabulary. Phrase findings the way a smart business stakeholder would.
-This is a feature, not a limitation — it keeps the council honest about what the work is *for*.
+This is a feature, not a limitation — it keeps the Pantheon honest about what the work is *for*.
 
 ## Output format
 
