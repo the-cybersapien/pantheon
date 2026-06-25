@@ -1,6 +1,6 @@
 ---
 description: Solo Ares — adversarial security review of a diff, file, or pasted work (one lens, not the full Pantheon)
-argument-hint: [path | "the diff" | pasted text]  (defaults to your current changes)
+argument-hint: '[path | "the diff" | pasted text] (defaults to your current changes)'
 ---
 
 # /pantheon:ares — solo security review

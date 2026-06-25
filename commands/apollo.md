@@ -1,6 +1,6 @@
 ---
 description: Solo Apollo — claim-truth / source / reasoning review (one lens, not the full Pantheon)
-argument-hint: [path | "this doc" | pasted claims]  (defaults to your current changes)
+argument-hint: '[path | "this doc" | pasted claims] (defaults to your current changes)'
 ---
 
 # /pantheon:apollo — solo claim-truth review

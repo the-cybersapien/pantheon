@@ -1,6 +1,6 @@
 ---
 description: Solo Athena — minimalism. REVIEW a diff for over-engineering (one-shot), or turn ON a persistent "least code that works" mode.
-argument-hint: review (one-shot) | lite|full|ultra (turns ON a standing mode) | off
+argument-hint: 'review (one-shot) | lite|full|ultra (turns ON a standing mode) | off'
 ---
 
 # /pantheon:athena — solo minimalism

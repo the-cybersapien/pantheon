@@ -1,6 +1,6 @@
 ---
 description: Solo Hermes — accidental-misuse / footgun / QA review (one lens, not the full Pantheon)
-argument-hint: [path | "the diff" | pasted text]  (defaults to your current changes)
+argument-hint: '[path | "the diff" | pasted text] (defaults to your current changes)'
 ---
 
 # /pantheon:hermes — solo QA / misuse review
